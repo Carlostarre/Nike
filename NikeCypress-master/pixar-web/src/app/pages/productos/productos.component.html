@@ -1,0 +1,39 @@
+<div class="productos-container">
+  <div *ngIf="isLoading" class="loading">
+    <p>Cargando productos...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    <p>{{ error }}</p>
+  </div>
+
+  <div *ngIf="filteredProductos.length > 0; else noProductos" class="productos-grid">
+    <div *ngFor="let producto of filteredProductos" class="producto-item">
+      <h3>{{ producto.name }}</h3>
+      <img *ngIf="producto.image" [src]="getFullImageUrl(producto.image)" alt="{{ producto.name }}" class="producto-image">
+      <div class="producto-details">
+        <p><strong>Serial Number:</strong> {{ producto.serialNumber }}</p>
+        <p><strong>Precio:</strong> {{ producto.price | currency }}</p>
+        <p><strong>Descripción:</strong> {{ producto.description }}</p>
+        <p><strong>Categoría:</strong> {{ producto.category }}</p>
+        <p><strong>Available:</strong> {{ producto.available ? 'Yes' : 'No' }}</p>
+
+        <!-- Botones de acción -->
+        <div class="producto-actions">
+          <button class="add-to-cart-btn" (click)="addToCart(producto)">
+            Añadir al Carrito
+          </button>
+
+          <div *ngIf="isAdmin" class="admin-product-actions">
+            <button class="edit-btn" (click)="editProduct(producto.id)">Editar</button>
+            <button class="delete-btn" (click)="deleteProduct(producto.id)">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noProductos>
+    <p class="no-productos">No hay productos disponibles.</p>
+  </ng-template>
+</div>

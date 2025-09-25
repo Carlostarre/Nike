@@ -1,0 +1,62 @@
+<header class="header">
+  <!-- Barra superior con imágenes -->
+  <div class="top-bar">
+    <div class="top-images">
+      <img src="https://1000logos.net/wp-content/uploads/2021/04/Converse-logo.png" alt="Converse Logo">
+      <img src="https://e7.pngegg.com/pngimages/391/55/png-clipart-jumpman-air-jordan-logo-nike-swoosh-michael-jordan-physical-fitness-hand.png" alt="Jumpman Logo">
+    </div>
+    <div class="top-links">
+      <a href="#">Buscar una tienda</a> <span class="separator">|</span>
+      <a href="#">Ayuda</a> <span class="separator">|</span>
+      
+      <!-- Links de autenticación -->
+      <ng-container *ngIf="!isLoggedIn">
+        <a routerLink="/register">Únete a nosotros</a> <span class="separator">|</span>
+        <a routerLink="/login">Iniciar sesión</a>
+      </ng-container>
+      
+      <!-- Menú de usuario cuando está logueado -->
+      <ng-container *ngIf="isLoggedIn">
+        <div class="user-dropdown">
+          <a routerLink="/perfil" class="dropdown-toggle">{{ user?.name || 'Usuario' }}</a>
+          <div class="dropdown-menu">
+            <a routerLink="/orders">Mis Pedidos</a>
+            <a *ngIf="isAdmin" routerLink="/admin">Panel Admin</a>
+            <a href="#" (click)="logout(); $event.preventDefault()">Cerrar Sesión</a>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="header-container">
+    <!-- Logo izquierdo -->
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Logo_nike_principal.jpg" alt="Logo">
+    </div>
+
+    <!-- Navbar a la derecha -->
+    <nav class="navbar">
+      <ul>
+        <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+        <li><a routerLink="/productos" routerLinkActive="active">Productos</a></li>
+        <li *ngIf="isAdmin"><a routerLink="/admin" routerLinkActive="active">Admin</a></li>
+      </ul>
+    </nav>
+
+    <!-- Buscador e iconos -->
+    <div class="header-icons">
+      <div class="search">
+        <input type="text" placeholder="Buscar" [(ngModel)]="searchText" (keyup.enter)="onSearch(searchText)">
+        <button (click)="onSearch(searchText)"><i class="fas fa-search"></i></button>
+      </div>
+    </div> 
+    <div class="icons">
+      <img src="https://static.vecteezy.com/system/resources/previews/007/357/148/non_2x/simple-heart-icon-on-white-background-free-vector.jpg" class="like">
+      <a routerLink="/cart" class="cart-icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/98/98667.png" class="cesta">
+        <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </a>
+    </div>
+  </div>
+</header>

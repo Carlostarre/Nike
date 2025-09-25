@@ -1,0 +1,35 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: black; /* Para evitar márgenes blancos alrededor */
+}
+
+.image-container {
+    width: 100vw;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.nike-image {
+    width: 100%;
+    display: block;
+}
+
+.image-description {
+    width: 100%;
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 18px;
+}

@@ -1,0 +1,153 @@
+.header {
+  background-color: white;
+  padding: 1rem 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  width: 100%;
+}
+
+.top-bar {
+  background: #f5f5f5;
+  padding: 0.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.top-links a {
+  color: #333;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.top-links a:hover {
+  text-decoration: underline;
+}
+
+.top-images {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.top-images img {
+  height: 25px;
+}
+
+/* Alineación de los elementos en el header */
+.header-container {
+  max-width: 1200px;
+  margin: 10px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  padding: 5px 0;
+}
+
+/* LOGO a la izquierda */
+.logo {
+  flex: 1; /* Ocupa el espacio disponible a la izquierda */
+}
+
+.logo img {
+  height: 35px;
+  margin-right: 50px; /* Lo acerca más al borde izquierdo */
+}
+
+/* NAVBAR centrado */
+.navbar {
+  flex: 2;
+  display: flex;
+  justify-content: center; /* Centra el menú */
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  font-size: 14px;
+}
+
+.navbar li a:hover {
+  color: #666;
+}
+
+.navbar li a.active {
+  color: #000;
+  font-weight: 600;
+}
+
+/* ICONOS y barra de búsqueda alineados a la derecha */
+.header-icons {
+  flex: 1; /* Ocupa el espacio disponible a la derecha */
+  display: flex;
+  justify-content: flex-end; /* Alinea los iconos a la derecha */
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Barra de búsqueda */
+.search {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 0.4rem;
+  border-radius: 5px;
+}
+
+.search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.4rem;
+  font-size: 13px;
+}
+
+.search button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Iconos alineados a la derecha */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.icons img {
+  height: 35px;
+  padding: 4px;
+  border-radius: 5px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.icons img:hover {
+  transform: scale(1.1); /* Hace un pequeño zoom */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Agrega sombra */
+}
+
+
+.cesta {
+  margin-right: 10px;
+}
+
+.like {
+  margin-right: 20px;
+}

@@ -1,0 +1,138 @@
+<div class="checkout-container">
+    <h2>Finalizar Compra</h2>
+    
+    <div class="checkout-content">
+      <div class="checkout-form">
+        <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+          <div class="form-section">
+            <h3>Información de Contacto</h3>
+            
+            <div class="form-group">
+              <label for="name">Nombre Completo</label>
+              <input type="text" id="name" formControlName="name">
+              <div class="error-message" *ngIf="checkoutForm.get('name')?.invalid && checkoutForm.get('name')?.touched">
+                Nombre es requerido
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" formControlName="email">
+              <div class="error-message" *ngIf="checkoutForm.get('email')?.invalid && checkoutForm.get('email')?.touched">
+                Email válido es requerido
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Teléfono</label>
+              <input type="tel" id="phone" formControlName="phone">
+              <div class="error-message" *ngIf="checkoutForm.get('phone')?.invalid && checkoutForm.get('phone')?.touched">
+                Teléfono es requerido
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-section" formGroupName="address">
+            <h3>Dirección de Envío</h3>
+            
+            <div class="form-group">
+              <label for="street">Dirección</label>
+              <input type="text" id="street" formControlName="street">
+              <div class="error-message" *ngIf="checkoutForm.get('address.street')?.invalid && checkoutForm.get('address.street')?.touched">
+                Dirección es requerida
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">Ciudad</label>
+                <input type="text" id="city" formControlName="city">
+                <div class="error-message" *ngIf="checkoutForm.get('address.city')?.invalid && checkoutForm.get('address.city')?.touched">
+                  Ciudad es requerida
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="state">Provincia</label>
+                <input type="text" id="state" formControlName="state">
+                <div class="error-message" *ngIf="checkoutForm.get('address.state')?.invalid && checkoutForm.get('address.state')?.touched">
+                  Provincia es requerida
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="zipCode">Código Postal</label>
+                <input type="text" id="zipCode" formControlName="zipCode">
+                <div class="error-message" *ngIf="checkoutForm.get('address.zipCode')?.invalid && checkoutForm.get('address.zipCode')?.touched">
+                  Código postal es requerido
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="country">País</label>
+                <input type="text" id="country" formControlName="country">
+                <div class="error-message" *ngIf="checkoutForm.get('address.country')?.invalid && checkoutForm.get('address.country')?.touched">
+                  País es requerido
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-section">
+            <h3>Método de Pago</h3>
+            
+            <div class="payment-methods">
+              <div class="payment-method">
+                <input type="radio" id="card" value="card" formControlName="paymentMethod">
+                <label for="card">Tarjeta de Crédito</label>
+              </div>
+              
+              <div class="payment-method">
+                <input type="radio" id="paypal" value="paypal" formControlName="paymentMethod">
+                <label for="paypal">PayPal</label>
+              </div>
+            </div>
+          </div>
+          
+          <button type="submit" class="place-order-btn" [disabled]="checkoutForm.invalid || isSubmitting">
+            {{ isSubmitting ? 'Procesando...' : 'Realizar Pedido' }}
+          </button>
+        </form>
+      </div>
+      
+      <div class="order-summary">
+        <h3>Resumen del Pedido</h3>
+        
+        <div class="order-items">
+          <div *ngFor="let item of cartItems" class="order-item">
+            <div class="item-info">
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-quantity">x{{ item.quantity }}</span>
+            </div>
+            <span class="item-price">{{ item.price * item.quantity | currency:'EUR' }}</span>
+          </div>
+        </div>
+        
+        <div class="order-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span>{{ cartTotal | currency:'EUR' }}</span>
+          </div>
+          
+          <div class="total-row">
+            <span>Envío</span>
+            <span>Gratis</span>
+          </div>
+          
+          <div class="total-row final-total">
+            <span>Total</span>
+            <span>{{ cartTotal | currency:'EUR' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  

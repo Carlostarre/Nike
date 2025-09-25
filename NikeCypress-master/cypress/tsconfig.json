@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": ["es5", "dom"],
+    "types": ["cypress", "node", "mocha"],  // Añadido "mocha" para las funciones de testing
+    "esModuleInterop": true,
+    "allowJs": true
+  },
+  "include": ["**/*.ts"]
+}

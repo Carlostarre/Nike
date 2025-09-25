@@ -1,0 +1,85 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .full-width {
+    width: 100%;
+    display: block;
+  }
+  
+  .single {
+    width: 80%;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .grid-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 90%;
+  }
+  
+  .grid-three img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  
+  .grid-three {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* La columna derecha ocupa el doble del espacio */
+    gap: 10px;
+    width: 90%;
+    align-items: center; /* Asegura que las imágenes mantengan su tamaño natural */
+  }
+  
+  .left-images {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Espacio entre las imágenes de la izquierda */
+  }
+  
+  .left-images img {
+    width: 77%;
+    height: auto; /* Mantiene proporción */
+    margin-left: 15%;
+  }
+  
+  .right-image {
+    width: 100%;
+    height: auto; /* Mantiene proporción */
+    max-height: 100%; /* Evita que crezca más allá del tamaño natural */
+    object-fit: contain; /* Asegura que no se corte */
+    display: block;
+    margin-left: -55px;
+    margin-top: -18px;
+  }
+  
+  .abajodetres{
+    margin-top: -28px;
+    margin-right: 5px;
+  }
+
+  .Primeradetres {
+margin-top: -17px;
+  }
+  .grid-threetwo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Tres columnas iguales */
+    gap: 15px; /* Espacio entre imágenes */
+    width: 90%;
+    align-items: center;
+    justify-content: center;
+}
+
+.grid-threetwo img {
+    width: 100%; /* Hace que todas las imágenes ocupen el 100% de su celda */
+    height: 300px; /* Ajusta la altura para que todas sean iguales (puedes modificarlo) */
+    object-fit: cover; /* Recorta la imagen sin deformarla */
+    border-radius: 8px; /* Opcional: esquinas redondeadas para mejor estética */
+}
+

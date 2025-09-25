@@ -1,0 +1,24 @@
+<div class="editar-perfil-container">
+  <h2>Editar Perfil</h2>
+  
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+  
+  <form (ngSubmit)="saveProfile()">
+    <div class="form-group">
+      <label for="name">Nombre:</label>
+      <input type="text" id="name" [(ngModel)]="user.name" name="name" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="email" id="email" [(ngModel)]="user.email" name="email" required>
+    </div>
+    <!-- Agrega más campos según sea necesario -->
+    
+    <div class="form-actions">
+      <button type="submit" class="save-btn">Guardar</button>
+      <button type="button" class="cancel-btn" (click)="cancel()">Cancelar</button>
+    </div>
+  </form>
+</div>

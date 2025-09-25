@@ -1,0 +1,121 @@
+<div class="admin-container">
+  <div class="admin-sidebar">
+    <h2>Admin Panel</h2>
+    <nav class="admin-nav">
+      <button 
+        [class.active]="activeTab === 'dashboard'" 
+        (click)="setActiveTab('dashboard')" 
+        class="nav-item">
+        Dashboard
+      </button>
+      <button 
+        [class.active]="activeTab === 'products'" 
+        (click)="setActiveTab('products')" 
+        class="nav-item">
+        Products
+      </button>
+      <button 
+        [class.active]="activeTab === 'orders'" 
+        (click)="setActiveTab('orders')" 
+        class="nav-item">
+        Orders
+      </button>
+      <button 
+        [class.active]="activeTab === 'customers'" 
+        (click)="setActiveTab('customers')" 
+        class="nav-item">
+        Customers
+      </button>
+    </nav>
+  </div>
+  
+  <div class="admin-content">
+    <div *ngIf="activeTab === 'dashboard'" class="dashboard-content">
+      <h1>Dashboard</h1>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Products</h3>
+          <p class="stat-number">{{ productCount }}</p>
+        </div>
+        
+        <div class="stat-card">
+          <h3>Orders</h3>
+          <p class="stat-number">{{ orderCount }}</p>
+        </div>
+        
+        <div class="stat-card">
+          <h3>Revenue</h3>
+          <p class="stat-number">$5,240</p>
+        </div>
+        
+        <div class="stat-card">
+          <h3>Customers</h3>
+          <p class="stat-number">124</p>
+        </div>
+      </div>
+      
+      <div class="recent-orders">
+        <h2>Recent Orders</h2>
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of recentOrders">
+              <td>#{{ order.id }}</td>
+              <td>{{ order.customerName }}</td>
+              <td>{{ order.date | date }}</td>
+              <td>{{ order.total | currency:'USD' }}</td>
+              <td>
+                <span class="status-badge" [class]="order.status.toLowerCase()">
+                  {{ order.status }}
+                </span>
+              </td>
+            </tr>
+            <tr *ngIf="recentOrders.length === 0">
+              <td colspan="5" class="no-data">No orders found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <div *ngIf="activeTab === 'products'" class="products-content">
+      <h1>Products Management</h1>
+      <!-- Botón para agregar nuevo producto -->
+      <button (click)="navigateToFormulario()" class="add-button">Agregar nuevo</button>
+
+      <!-- Modal de agregar producto -->
+      <div *ngIf="isAddProductModalOpen" class="modal">
+         <div class="modal-content">
+            <h2>Agregar Producto</h2>
+            <form (submit)="addProduct()">
+               <label for="productName">Nombre del Producto</label>
+               <input type="text" id="productName" [(ngModel)]="newProduct.name" name="productName" required />
+               <label for="productPrice">Precio</label>
+               <input type="number" id="productPrice" [(ngModel)]="newProduct.price" name="productPrice" required />
+               <button type="submit">Agregar</button>
+            </form>
+         </div>
+      </div>
+    </div>
+    
+    <div *ngIf="activeTab === 'orders'" class="orders-content">
+      <h1>Orders Management</h1>
+      <!-- Orders management content will go here -->
+    </div>
+    
+    <div *ngIf="activeTab === 'customers'" class="customers-content">
+      <h1>Customers Management</h1>
+      <!-- Customers management content will go here -->
+    </div>
+  </div>
+</div>
+

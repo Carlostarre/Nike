@@ -1,0 +1,26 @@
+<div class="perfil-container">
+    <h2>Perfil de Usuario</h2>
+    
+    <div *ngIf="user$ | async as user; else loading">
+      <div class="perfil-details">
+        <div class="perfil-item">
+          <label>Nombre:</label>
+          <span>{{ user.name }}</span>
+        </div>
+        <div class="perfil-item">
+          <label>Email:</label>
+          <span>{{ user.email }}</span>
+        </div>
+        <!-- Agrega más detalles según sea necesario -->
+      </div>
+  
+      <div class="perfil-actions">
+        <button (click)="editProfile()">Editar Perfil</button>
+        <button (click)="logout()">Cerrar Sesión</button>
+      </div>
+    </div>
+    
+    <ng-template #loading>
+      <p>Cargando datos del perfil...</p>
+    </ng-template>
+  </div>
